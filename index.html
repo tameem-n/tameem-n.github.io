@@ -143,7 +143,7 @@ details[open] summary::before{content:"−"}
 .cmp .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--ground);border:1px solid var(--cyan);color:var(--cyan);font-family:var(--f-mono);font-size:10px;padding:5px 7px;white-space:nowrap}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .cmp input:focus-visible+.handle::after{outline:2px solid var(--amber)}
-.cmp .tag{position:absolute;top:10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;padding:3px 7px;background:rgba(10,14,19,.85);border:1px solid var(--line);color:var(--ink-2);z-index:1;pointer-events:none}
+.cmp .tag{position:absolute;bottom:10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;padding:3px 7px;background:rgba(10,14,19,.85);border:1px solid var(--line);color:var(--ink-2);z-index:1;pointer-events:none}
 .cmp .tag.l{left:10px}.cmp .tag.r{right:10px}
 .ph-img{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px dashed var(--ink-3);color:var(--ink-3);font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-align:center;padding:12px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(98,198,242,.04) 10px 20px)}
 .ph-img b{color:var(--ink-2);font-weight:500}
@@ -335,15 +335,18 @@ footer{padding-block:28px 120px;font-family:var(--f-mono);font-size:11px;color:v
 
       <article class="card">
         <span class="item">ITEM-004</span>
-        <div class="fig bp" data-fig>
-          <img src="assets/gear-train-cad.jpg" alt="SolidWorks assembly of the reversible gear train with spur gears on parallel shafts inside a housing" width="575" height="335">
-          <div class="viewtog" role="group" aria-label="Image view"><button type="button" aria-pressed="true" data-v="bp">BLUEPRINT</button><button type="button" aria-pressed="false" data-v="render">RENDER</button></div>
+        <div class="cmp" data-cmp>
+          <div class="layer bot"><img src="assets/gearbox-print.jpg" alt="The 3D-printed gearbox: yellow spur gears on shafts inside an orange printed housing" width="1120" height="700"></div>
+          <div class="layer top"><img src="assets/gear-train-cad.jpg" alt="SolidWorks assembly of the reversible gear train with spur gears on parallel shafts inside a housing" width="575" height="335"></div>
+          <span class="tag l">CAD</span><span class="tag r">PROTOTYPE</span>
+          <input type="range" min="0" max="100" value="50" id="cmp-gear" aria-label="Drag to compare the CAD model with the 3D-printed prototype">
+          <span class="handle"></span>
         </div>
         <div class="body">
           <span class="cat">Power transmission</span>
           <h3>Reversible Gear Train</h3>
           <span class="pill done">COMPLETE</span>
-          <p class="desc">A reversible spur gear train, taken from a full SolidWorks assembly to a working 3D-printed prototype.</p>
+          <p class="desc">A reversible spur gear train, taken from a full SolidWorks assembly to a working 3D-printed prototype. Drag the image to compare the two.</p>
           <ul class="specs">
             <li><span class="k">Reduction</span><span class="v">12.25 : 1</span></li>
             <li><span class="k">Gear type</span><span class="v">Spur</span></li>
